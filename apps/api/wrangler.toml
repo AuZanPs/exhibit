@@ -1,0 +1,136 @@
+name = "exhibit-local"
+main = "src/index.ts"
+compatibility_date = "2026-09-03"
+compatibility_flags = ["nodejs_compat"]
+
+# Local development. `wrangler dev` keeps D1, R2, Queue and Durable Object
+# state under .wrangler/ and needs no Cloudflare account: with no AI or
+# Vectorize binding, Exhibit uses its local embedder, reranker and
+# extractive model (see src/lib/ai.ts). Production is [env.production].
+
+[placement]
+mode = "smart"
+
+[observability]
+enabled = true
+
+[dev]
+port = 8787
+
+[vars]
+MODEL_MODE = "local"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "exhibit-local"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "drizzle"
+
+# Original evidence files: w/<workspace>/d/<document>.
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "exhibit-files-local"
+
+# One message per uploaded document: extract, chunk, embed, index.
+[[queues.producers]]
+binding = "INGEST_QUEUE"
+queue = "exhibit-ingest-local"
+
+[[queues.consumers]]
+queue = "exhibit-ingest-local"
+max_batch_size = 2
+max_batch_timeout = 2
+max_retries = 3
+
+# One RunCoordinator per questionnaire: queue, concurrency, live stream.
+[[durable_objects.bindings]]
+name = "RUNS"
+class_name = "RunCoordinator"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["RunCoordinator"]
+
+[[ratelimits]]
+name = "PUBLIC_LIMIT"
+namespace_id = "1201"
+simple = { limit = 60, period = 60 }
+
+[[ratelimits]]
+name = "AUTH_LIMIT"
+namespace_id = "1202"
+simple = { limit = 20, period = 60 }
+
+# ─── Secrets ─────────────────────────────────────────────────────────────
+# Locally in apps/api/.dev.vars (gitignored, see .dev.vars.example).
+# In production: `wrangler secret put NAME --env production`.
+#   BETTER_AUTH_SECRET    32+ random characters (`openssl rand -hex 32`)
+#   BETTER_AUTH_URL       https://your-domain
+#   DODO_API_KEY          Dodo Payments test-mode key
+#   DODO_WEBHOOK_SECRET   webhook signing secret (whsec_…)
+#   DODO_PRODUCT_STARTER  product id of the $49/month subscription
+#   DODO_PRODUCT_TEAM     product id of the $149/month subscription
+#   LLM_BASE_URL, LLM_API_KEY, LLM_MODEL   optional OpenAI-compatible model
+
+# ─── Production ──────────────────────────────────────────────────────────
+# One Worker serves the built SPA (apps/web/dist) and the API. Create the
+# resources, replace every REPLACE_ id and the domain, then deploy:
+#   wrangler d1 create exhibit
+#   wrangler r2 bucket create exhibit-files
+#   wrangler queues create exhibit-ingest && wrangler queues create exhibit-ingest-dlq
+#   wrangler vectorize create exhibit-evidence --dimensions=1024 --metric=cosine
+[env.production]
+name = "exhibit"
+workers_dev = false
+routes = [{ pattern = "REPLACE_WITH_DOMAIN", custom_domain = true }]
+
+[env.production.vars]
+AI_GATEWAY_ID = "exhibit"
+
+[env.production.assets]
+directory = "../web/dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/api/*", "/healthz"]
+
+[env.production.ai]
+binding = "AI"
+
+[[env.production.vectorize]]
+binding = "VECTORS"
+index_name = "exhibit-evidence"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "exhibit"
+database_id = "REPLACE_WITH_D1_ID"
+migrations_dir = "drizzle"
+
+[[env.production.r2_buckets]]
+binding = "FILES"
+bucket_name = "exhibit-files"
+
+[[env.production.queues.producers]]
+binding = "INGEST_QUEUE"
+queue = "exhibit-ingest"
+
+[[env.production.queues.consumers]]
+queue = "exhibit-ingest"
+max_batch_size = 2
+max_batch_timeout = 5
+max_retries = 3
+dead_letter_queue = "exhibit-ingest-dlq"
+
+[[env.production.durable_objects.bindings]]
+name = "RUNS"
+class_name = "RunCoordinator"
+
+[[env.production.ratelimits]]
+name = "PUBLIC_LIMIT"
+namespace_id = "2201"
+simple = { limit = 60, period = 60 }
+
+[[env.production.ratelimits]]
+name = "AUTH_LIMIT"
+namespace_id = "2202"
+simple = { limit = 20, period = 60 }

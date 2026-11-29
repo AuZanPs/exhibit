@@ -180,7 +180,7 @@ export async function draftAnswer(input: AgentInput, deps: AgentDeps): Promise<A
       return {
         status: level === 'low' || flags.includes('stale_evidence') ? 'needs_review' : 'drafted',
         answer: hit.answer,
-        yesNo: input.responseType === 'yes_no' ? hit.yesNo : hit.yesNo,
+        yesNo: input.responseType === 'yes_no' ? hit.yesNo : null,
         citations: hit.citations,
         confidence: level,
         confidenceScore: score,
@@ -214,7 +214,7 @@ export async function draftAnswer(input: AgentInput, deps: AgentDeps): Promise<A
 
   const t0 = now();
   const first = await deps.search(searchText(input), 6);
-  step({ kind: 'search', query: input.question, hits: first.length, topScore: round(first[0]?.score ?? 0), ms: now() - t0 });
+  step({ kind: 'search', query: searchText(input), hits: first.length, topScore: round(first[0]?.score ?? 0), ms: now() - t0 });
   const initial = addEvidence(first);
   const topScore = first[0]?.score ?? 0;
 

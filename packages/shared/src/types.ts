@@ -200,6 +200,12 @@ export type ItemView = {
   steps: AgentStep[];
   reviewedBy: string | null;
   reviewedAt: string | null;
+  /**
+   * The original spreadsheet row (column name to cell text), when the API
+   * includes it. The web app uses it to rebuild an XLSX export with every
+   * original column intact; without it, only mapped columns are filled.
+   */
+  row?: Record<string, string>;
 };
 
 export type QuestionnaireDetail = QuestionnaireSummary & {

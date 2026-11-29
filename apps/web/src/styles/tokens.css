@@ -1,0 +1,157 @@
+@font-face {
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/inter-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Libre Caslon Text';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/libre-caslon-text.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-mono-latin-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-mono-latin-500.woff2') format('woff2');
+}
+
+/* ───────────────────────────────────────────────────────────────
+   PALETTE — Mono, on the Bukulist base: neutral surfaces and ink actions
+   in both modes. Exhibit adds exactly one colour, safety orange
+   (--signal), and keeps it for four jobs: the hero CTA, the "exhibit"
+   evidence tags, focus and selection, and progress. Text that sits on the
+   orange fill is ink, never white (white on #E8590C is only 3.6:1; ink is
+   5.2:1). Orange used as text on paper is the darker --signal-ink (5.5:1).
+   `data-mode` on <html> picks light or dark; before the script runs, the
+   system preference decides.
+   ─────────────────────────────────────────────────────────────── */
+:root {
+  --bg: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-deep: #f7f7f8;
+  --fg: #0f1216;
+  --fg-muted: #4f5359;
+  --fg-faint: #6a6d74;
+  --line: #dee0e2;
+  --line-strong: #7e8085;
+  --accent: #0f1216;
+  --accent-strong: #2b2f36;
+  --accent-pressed: #444a52;
+  --on-accent: #ffffff;
+  --selection: #e9eaec;
+  --input: #f1f2f4;
+  --hover: var(--selection);
+  --chip-bg: var(--input);
+
+  --signal: #e8590c;
+  --signal-strong: #d24e08;
+  --signal-ink: #b8430a;
+  --on-signal: #0f1216;
+  --signal-soft: color-mix(in oklch, var(--signal) 10%, var(--bg));
+  --signal-line: color-mix(in oklch, var(--signal) 45%, var(--line));
+
+  --error: #c01c28;
+  --success: #1f6b45;
+  --warning: #8a5a00;
+  --info: #2b4f8a;
+
+  --shadow-tab: 0 1px 3px rgba(18, 18, 18, 0.12);
+  --float: 0 1px 2px rgb(0 0 0 / 0.06), 0 10px 28px rgb(0 0 0 / 0.14);
+  --edge: rgb(0 0 0 / 0.1);
+  --backdrop: rgb(15 18 22 / 0.45);
+  --paper-rule: color-mix(in oklch, var(--fg) 6%, transparent);
+}
+
+:root[data-mode='dark'] {
+  --bg: #111316;
+  --bg-elevated: #1a1c20;
+  --bg-deep: #16181b;
+  --fg: #f0f2f4;
+  --fg-muted: #b0b4bc;
+  --fg-faint: #91959e;
+  --line: #2b2e33;
+  --line-strong: #6b6f76;
+  --accent: #f0f2f4;
+  --accent-strong: #d5d8dd;
+  --accent-pressed: #b9bdc4;
+  --on-accent: #111316;
+  --selection: #2a2d32;
+  --input: #24262b;
+
+  --signal: #ff7a33;
+  --signal-strong: #ff8f52;
+  --signal-ink: #ff8a4c;
+  --on-signal: #111316;
+
+  --error: #ff6b6b;
+  --success: #6fd3a0;
+  --warning: #f5c26b;
+  --info: #8fb4f5;
+
+  --shadow-tab: 0 1px 3px rgba(0, 0, 0, 0.4);
+  --float: 0 1px 2px rgb(0 0 0 / 0.5), 0 12px 32px rgb(0 0 0 / 0.55);
+  --edge: rgb(255 255 255 / 0.14);
+  --backdrop: rgb(0 0 0 / 0.6);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode]) {
+    --bg: #111316;
+    --bg-elevated: #1a1c20;
+    --bg-deep: #16181b;
+    --fg: #f0f2f4;
+    --fg-muted: #b0b4bc;
+    --fg-faint: #91959e;
+    --line: #2b2e33;
+    --line-strong: #6b6f76;
+    --accent: #f0f2f4;
+    --on-accent: #111316;
+    --input: #24262b;
+    --signal: #ff7a33;
+    --signal-ink: #ff8a4c;
+    --on-signal: #111316;
+  }
+}
+
+:root {
+  --font-brand: 'Libre Caslon Text', Georgia, 'Times New Roman', serif;
+  --font-display: 'Libre Caslon Text', Georgia, 'Times New Roman', serif;
+  --font-body:
+    Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+  --font-mono:
+    'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+
+  /* Corners: 8px controls, 12px cards, 4px tags, pills in the public header. */
+  --radius-button: 8px;
+  --radius-chip: 8px;
+  --radius-card: 12px;
+  --radius-inner: 6px;
+  --radius-tag: 4px;
+  --radius-pill: 999px;
+
+  --page: 1240px;
+  --page-pad: clamp(16px, 3vw, 48px);
+  --header-h: 68px;
+  --sidebar-w: 248px;
+
+  --focus: var(--signal);
+  --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--signal);
+
+  --ease-out: cubic-bezier(0.2, 0, 0.1, 1);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-fast: 150ms;
+  --dur-base: 200ms;
+}

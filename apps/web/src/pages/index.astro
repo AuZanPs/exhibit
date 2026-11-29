@@ -1,0 +1,56 @@
+---
+// The app shell. Every route is served this file (the Worker's SPA fallback),
+// and React Router takes over in the browser.
+import '../styles/globals.css';
+
+const title = 'Exhibit · Security questionnaires, answered with evidence';
+const description =
+  'Exhibit drafts answers to SIG Lite, CAIQ and custom security questionnaires from your own policies and reports, and attaches the exact quote behind every answer. Built for B2B SaaS teams of 10 to 50.';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#111316" media="(prefers-color-scheme: dark)" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/libre-caslon-text.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Exhibit" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+  </head>
+  <body>
+    <div id="root">
+      <div class="initial-loading" role="status" aria-label="Loading">
+        <svg viewBox="0 0 24 24" width="36" height="36" fill="none" aria-hidden="true">
+          <path
+            d="M12 2V6M16.2 7.8L19.1 4.9M18 12H22M16.2 16.2L19.1 19.1M12 18V22M4.9 19.1L7.8 16.2M2 12H6M4.9 4.9L7.8 7.8"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"></path>
+        </svg>
+      </div>
+    </div>
+    <script>
+      import '../main.tsx';
+    </script>
+  </body>
+</html>

@@ -1,0 +1,14 @@
+# Copy to .dev.vars (gitignored) for `wrangler dev`.
+BETTER_AUTH_SECRET=replace-with-32-plus-random-characters-0000
+BETTER_AUTH_URL=http://localhost:5173
+# Simulated checkout instead of Dodo Payments while no key is set.
+ALLOW_DEV_BILLING=true
+# Dodo Payments test mode (app.dodopayments.com > Developer > API keys).
+DODO_API_KEY=
+DODO_WEBHOOK_SECRET=
+DODO_PRODUCT_STARTER=
+DODO_PRODUCT_TEAM=
+# Optional: any OpenAI-compatible endpoint instead of the local model.
+LLM_BASE_URL=
+LLM_API_KEY=
+LLM_MODEL=

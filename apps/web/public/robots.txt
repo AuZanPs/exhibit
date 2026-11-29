@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /studio
-Disallow: /o/
+Disallow: /w/
+Disallow: /onboarding
+Disallow: /api/

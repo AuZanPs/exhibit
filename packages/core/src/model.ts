@@ -22,7 +22,6 @@ export type ChatRequest = {
   tools: ToolSpec[];
   maxTokens: number;
   temperature?: number;
-  signal?: AbortSignal;
 };
 
 export type ChatResponse = {

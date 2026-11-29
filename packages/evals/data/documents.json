@@ -1,0 +1,9 @@
+[
+  { "file": "information-security-policy.md", "title": "Information Security Policy", "kind": "policy", "reviewBy": "2027-01-15" },
+  { "file": "incident-response-plan.md", "title": "Incident Response Plan", "kind": "policy", "reviewBy": "2027-02-01" },
+  { "file": "business-continuity-and-dr.md", "title": "Business Continuity and Disaster Recovery Plan", "kind": "policy", "reviewBy": "2027-04-10" },
+  { "file": "soc2-type2-summary.md", "title": "SOC 2 Type II Report Summary", "kind": "report", "reviewBy": "2027-03-31" },
+  { "file": "penetration-test-summary-2025.md", "title": "Penetration Test Summary 2025", "kind": "report", "reviewBy": "2026-09-30" },
+  { "file": "privacy-and-data-processing.md", "title": "Privacy and Data Processing Overview", "kind": "contract", "reviewBy": "2027-03-01" },
+  { "file": "vendor-management-and-sdlc.md", "title": "Vendor Management, Secure Development and Personnel Security Standard", "kind": "policy", "reviewBy": "2027-05-20" }
+]

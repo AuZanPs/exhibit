@@ -1,0 +1,38 @@
+{
+  "name": "@exhibit/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "dev": "wrangler dev",
+    "build": "wrangler deploy --env production --dry-run --outdir=dist",
+    "deploy": "pnpm -F @exhibit/web build && wrangler deploy --env production",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "demo:build": "node scripts/build-demo.mjs",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "wrangler d1 migrations apply exhibit-local --local",
+    "smoke": "node scripts/smoke.mjs",
+    "types": "wrangler types"
+  },
+  "dependencies": {
+    "@exhibit/core": "workspace:*",
+    "@exhibit/shared": "workspace:*",
+    "@paralleldrive/cuid2": "^3.3.0",
+    "better-auth": "^1.7.25",
+    "drizzle-orm": "^0.45.4",
+    "hono": "^4.13.19",
+    "unpdf": "^1.4.0",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261129.1",
+    "drizzle-kit": "^0.31.11",
+    "typescript": "^5.9.3",
+    "vitest": "^4.1.12",
+    "wrangler": "^4.163.0"
+  }
+}
