@@ -22,17 +22,17 @@
     "@exhibit/core": "workspace:*",
     "@exhibit/shared": "workspace:*",
     "@paralleldrive/cuid2": "^3.3.0",
-    "better-auth": "^1.7.25",
+    "better-auth": "^1.7.29",
     "drizzle-orm": "^0.45.4",
-    "hono": "^4.13.19",
-    "unpdf": "^1.4.0",
-    "zod": "^4.1.12"
+    "hono": "^4.13.23",
+    "unpdf": "^2.2.3",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@cloudflare/workers-types": "^5.20261129.1",
     "drizzle-kit": "^0.31.11",
-    "typescript": "^5.9.3",
-    "vitest": "^4.1.12",
-    "wrangler": "^4.163.0"
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.169.1"
   }
 }
