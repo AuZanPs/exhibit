@@ -1,0 +1,27 @@
+# Static-asset headers, applied to every file the Worker serves, including
+# the SPA's index.html fallback. The built index.html has exactly one script
+# (a bundled module) and no inline <script>, so `script-src 'self'` holds.
+# `style-src` keeps 'unsafe-inline' only because React writes inline styles.
+# Photos are same-origin (/media), previews from the studio uploader are
+# blob: URLs, and Midtrans Snap is the only frame the app may open.
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; frame-src https://app.sandbox.midtrans.com https://app.midtrans.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Cross-Origin-Opener-Policy: same-origin-allow-popups
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+
+# The SPA entry must revalidate so a new deploy never points at deleted hashes.
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Vite names built bundles by content hash, so they never change in place.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Self-hosted fonts keep stable names; a month is long enough to stay fast.
+/fonts/*
+  Cache-Control: public, max-age=2592000
